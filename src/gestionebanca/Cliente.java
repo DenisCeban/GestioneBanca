@@ -6,11 +6,12 @@
 package gestionebanca;
 
 /**
- *
- * @author monica ciuchetti
+ * @author Denis Ceban
  */
+
 class Cliente extends Thread{
     Conto conto;
+    String nome;
     int saldo;
     int noperazioni;
     
@@ -19,17 +20,20 @@ class Cliente extends Thread{
      * 
      * @param c 
      */
-    Cliente(Conto c){
+    Cliente(Conto c, String nome){
+        this.nome = nome;
         conto = c;
         noperazioni = 4;
     }
+
+    public String getNome(){ return nome; }
     
     @Override
     public void run(){
        int i = 0;
        while(i < noperazioni){
             conto.deposito(100);
-            conto.prelievo(200);
+            conto.prelievo(50);
             i++;
        }
        

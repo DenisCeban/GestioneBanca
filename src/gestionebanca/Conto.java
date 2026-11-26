@@ -9,9 +9,9 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- *
- * @author monica ciuchetti
+ * @author Denis Ceban
  */
+
 class Conto{
     protected int saldo;
     
@@ -30,7 +30,7 @@ class Conto{
      * 
      * @return saldo 
      */
-    int getSaldo()
+    synchronized int getSaldo()
         {
             return saldo;
         }
@@ -40,9 +40,8 @@ class Conto{
      * 
      * @param somma 
      */
-    void deposito(int somma){
+    synchronized void deposito(int somma){
         saldo+=somma;
-        System.out.println(Thread.currentThread() + " Deposito:"+somma+" saldo:"+saldo);
     }
     
     /**
@@ -50,7 +49,7 @@ class Conto{
      * 
      * @param somma 
      */
-    void prelievo(int somma){
+    synchronized void prelievo(int somma){
         if(saldo>=somma){
             saldo-=somma;
             System.out.println(Thread.currentThread() + " Prelievo:"+somma+" saldo:"+saldo);
