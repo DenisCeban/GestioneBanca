@@ -16,10 +16,12 @@ class Cliente extends Thread{
     int noperazioni;
     
     /**
-     * creazione del Cliente della banca associato ad un Conto
-     * 
-     * @param c 
+     * Creazione del Cliente della banca associato ad un Conto
+     *
+     * @param c conto personale
+     * @param nome nome del cliente
      */
+
     Cliente(Conto c, String nome){
         this.nome = nome;
         conto = c;
